@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <form id="login-form">
+    <h2>Login</h2>
+
+    <!-- Campo de email com autocomplete -->
+    <input
+      type="email"
+      id="email"
+      placeholder="Email"
+      required
+      autocomplete="username"
+    />
+
+    <!-- Campo de senha com autocomplete -->
+    <input
+      type="password"
+      id="password"
+      placeholder="Senha"
+      required
+      autocomplete="current-password"
+    />
+
+    <button type="submit">Entrar</button>
+    <p class="error" id="error-message"></p>
+  </form>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

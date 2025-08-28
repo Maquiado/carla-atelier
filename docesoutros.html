@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monte seus Doces</title>
+  <link rel="stylesheet" href="bolos.css" />
+</head>
+<body>
+<div class="container">
+<button class="btn-voltar" onclick="history.back(); setTimeout(()=>{window.location.href='index.html';}, 100)">← Voltar</button>
+  <h1>Escolha seus Doces e Outros</h1>
+
+    <h2>Doces</h2>
+    <label for="doces-select" class="label">Selecione o doce:</label>
+    <select id="doces-select" class="select"></select>
+
+    <label for="doces-qtd" class="label">Quantidade:</label>
+    <input type="number" id="doces-qtd" class="input" placeholder="Qtd" min="1" />
+
+    <button id="btn-add-doce" class="btn-adicionar">+ Adicionar Doce</button>
+
+    <h2>Outros</h2>
+    <label for="outros-select" class="label">Selecione outro item:</label>
+    <select id="outros-select" class="select"></select>
+
+    <label for="outros-qtd" class="label">Quantidade:</label>
+    <input type="number" id="outros-qtd" class="input" placeholder="Qtd" min="1" />
+
+    <button id="btn-add-outro" class="btn-adicionar">+ Adicionar Outro</button>
+
+    <h2>Resumo do Pedido</h2>
+    <ul id="resumo-list" class="resumo-list"></ul>
+    <p class="total">Total: R$ <span id="total-preco">0.00</span></p>
+
+    <button id="btn-finalizar" class="btn-finalizar">Finalizar Pedido</button>
+    
+  </div>
+<!-- Modal de confirmação -->
+<div id="modal-confirm" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span id="modal-close" class="modal-close">&times;</span>
+    <h2>Informações do Pedido</h2>
+    <p>
+      O pedido será realizado mediante pagamento adiantado de 50% do valor total da sua encomenda e o restante a ser pago no dia da entrega, conforme o combinado.<br>
+      Você pode escolher até 4 sabores para o centro de doces, diretamente pelo WhatsApp.<br>
+      Aceitamos cartões com Acréscimo da maquininha.<br>
+      Você será encaminhado para o WhatsApp para finalizar a compra.
+    </p>
+    <ul id="modal-itens-list"></ul>
+    <p>Total: R$ <span id="modal-total">0.00</span></p>
+    <button id="confirmar-pedido" class="btn-finalizar">Confirmar Pedido</button>
+  </div>
+</div>
+  <script type="module" src="docesoutros.js"></script>
+</body>
+</html>

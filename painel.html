@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel de Administração</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #4285F4;
+      color: white;
+      margin: 0.5rem 0;
+      padding: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    li:hover {
+      background: #357AE8;
+    }
+    .logout-btn {
+      display: block;
+      margin: 1rem auto 0;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Painel de Administração</h1>
+    <ul id="category-list">
+      <li data-page="categorias/tamanhos.html">Tamanho</li>
+      <li data-page="categorias/massas.html">Massas (Tradicionais e Especiais)</li>
+      <li data-page="categorias/recheios.html">Recheios (Tradicionais e Especiais)</li>
+      <li data-page="categorias/doces.html">Doces (Simples, Clássicos e Gourmet)</li>
+      <li data-page="categorias/outros.html">Outros (Brownie, Pirulito, Cupcakes, Torta, Bolo Vulcão...)</li>
+      <li data-page="categorias/tamanhovulcao.html">Tamanhos para Bolo Vulcão</li>
+      <li data-page="categorias/vulcao.html">Sabores para Bolo Vulcão</li>
+    </ul>
+
+    <button class="logout-btn" id="logout-btn">Sair</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZk2crG5iOxm-RmpuuwQKeM4vwulsB8I4",
+      authDomain: "carla-nascimento.firebaseapp.com",
+      projectId: "carla-nascimento",
+      storageBucket: "carla-nascimento.firebasestorage.app",
+      messagingSenderId: "285749851422",
+      appId: "1:285749851422:web:ff0d3cd14fa9d3c411050f",
+      measurementId: "G-30C480N14D"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Verifica se está logado
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+      }
+    });
+
+    // Logout
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      signOut(auth).then(() => {
+        window.location.href = "login.html";
+      });
+    });
+
+    // Navegação para páginas
+    document.getElementById("category-list").addEventListener("click", (e) => {
+      const li = e.target.closest("li");
+      if (!li) return;
+      const page = li.dataset.page;
+      if (page) {
+        window.location.href = page;
+      }
+    });
+  </script>
+</body>
+</html>
